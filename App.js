@@ -1,20 +1,42 @@
+import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer, DarkTheme } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+import MenuScreen from './screens/MenuScreen';
+import CaptureScreen from './screens/CaptureScreen';
+import AnalyzingScreen from './screens/AnalyzingScreen';
+import ResultsScreen from './screens/ResultsScreen';
+
+const Stack = createNativeStackNavigator();
+
+const USPSDarkTheme = {
+  ...DarkTheme,
+  colors: {
+    ...DarkTheme.colors,
+    background: '#1a1a1a',
+    card: '#003366',
+    text: '#ffffff',
+    primary: '#0066cc',
+  },
+};
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer theme={USPSDarkTheme}>
+      <StatusBar style="light" />
+      <Stack.Navigator
+        initialRouteName="Menu"
+        screenOptions={{
+          headerShown: false,
+          animation: 'none',
+        }}
+      >
+        <Stack.Screen name="Menu" component={MenuScreen} />
+        <Stack.Screen name="Capture" component={CaptureScreen} />
+        <Stack.Screen name="Analyzing" component={AnalyzingScreen} />
+        <Stack.Screen name="Results" component={ResultsScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
