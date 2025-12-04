@@ -18,16 +18,19 @@ const styles = StyleSheet.create({
   nav: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    padding: 15,
-    backgroundColor: '#003366',
+    paddingVertical: 10,
+    paddingHorizontal: 15,
+    backgroundColor: '#003a70',
   },
   navButton: {
-    padding: 10,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
   },
   navText: {
     color: '#ffffff',
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: 'bold',
+    fontFamily: 'monospace',
   },
 });
 

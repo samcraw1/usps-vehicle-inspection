@@ -11,8 +11,8 @@ const ResultsScreen = ({ route, navigation }) => {
 
   const handleSubmit = () => {
     Alert.alert(
-      'Inspection Submitted',
-      'Vehicle inspection report has been saved.',
+      'SUBMITTED',
+      'INSPECTION REPORT SAVED TO SYSTEM',
       [{ text: 'OK', onPress: () => navigation.navigate('Menu') }]
     );
   };
@@ -23,9 +23,10 @@ const ResultsScreen = ({ route, navigation }) => {
       <ScrollView style={styles.content}>
         <StatusBadge status={status} />
 
-        <Text style={styles.issuesHeader}>
-          Issues Found: {issues.length}
-        </Text>
+        <View style={styles.summaryRow}>
+          <Text style={styles.label}>ISSUES FOUND:</Text>
+          <Text style={styles.value}>{issues.length}</Text>
+        </View>
 
         {issues.map((issue, index) => (
           <IssueCard
@@ -37,14 +38,17 @@ const ResultsScreen = ({ route, navigation }) => {
         ))}
 
         {summary ? (
-          <View style={styles.summaryContainer}>
-            <Text style={styles.summaryLabel}>Summary:</Text>
-            <Text style={styles.summaryText}>{summary}</Text>
+          <View style={styles.summaryBox}>
+            <Text style={styles.summaryLabel}>SUMMARY:</Text>
+            <Text style={styles.summaryText}>{summary.toUpperCase()}</Text>
           </View>
         ) : null}
 
         {issues.length === 0 && (
-          <Text style={styles.noIssues}>No issues detected. Vehicle OK for route.</Text>
+          <View style={styles.noIssuesBox}>
+            <Text style={styles.noIssues}>[OK] NO ISSUES DETECTED</Text>
+            <Text style={styles.noIssuesSub}>VEHICLE CLEARED FOR ROUTE</Text>
+          </View>
         )}
       </ScrollView>
       <ScannerNav
@@ -59,39 +63,66 @@ const ResultsScreen = ({ route, navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: '#c9d7df',
   },
   content: {
     flex: 1,
   },
-  issuesHeader: {
-    color: '#ffffff',
-    fontSize: 16,
-    marginHorizontal: 20,
-    marginVertical: 10,
+  summaryRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    backgroundColor: '#c9d7df',
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#a0b0b8',
   },
-  summaryContainer: {
-    marginHorizontal: 20,
-    marginVertical: 15,
+  label: {
+    color: '#000000',
+    fontSize: 12,
+    fontWeight: 'bold',
+    fontFamily: 'monospace',
+  },
+  value: {
+    color: '#000000',
+    fontSize: 12,
+    fontWeight: 'bold',
+    fontFamily: 'monospace',
+  },
+  summaryBox: {
+    backgroundColor: '#003a70',
     padding: 10,
-    backgroundColor: '#2a2a2a',
-    borderRadius: 3,
+    marginTop: 10,
   },
   summaryLabel: {
-    color: '#aaaaaa',
-    fontSize: 12,
-    marginBottom: 5,
+    color: '#ffc000',
+    fontSize: 11,
+    fontFamily: 'monospace',
+    marginBottom: 4,
   },
   summaryText: {
     color: '#ffffff',
-    fontSize: 14,
+    fontSize: 12,
+    fontFamily: 'monospace',
+  },
+  noIssuesBox: {
+    backgroundColor: '#00aa00',
+    padding: 15,
+    marginTop: 10,
   },
   noIssues: {
-    color: '#00aa00',
-    fontSize: 16,
+    color: '#000000',
+    fontSize: 14,
+    fontWeight: 'bold',
+    fontFamily: 'monospace',
     textAlign: 'center',
-    marginVertical: 20,
-    marginHorizontal: 20,
+  },
+  noIssuesSub: {
+    color: '#000000',
+    fontSize: 12,
+    fontFamily: 'monospace',
+    textAlign: 'center',
+    marginTop: 4,
   },
 });
 

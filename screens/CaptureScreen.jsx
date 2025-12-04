@@ -20,7 +20,6 @@ const CaptureScreen = ({ navigation }) => {
         navigation.navigate('Analyzing', { imageBase64: photo.base64 });
       } catch (error) {
         console.error('Error capturing photo:', error);
-        // Navigate anyway with null to trigger fallback
         navigation.navigate('Analyzing', { imageBase64: null });
       } finally {
         setIsCapturing(false);
@@ -31,9 +30,9 @@ const CaptureScreen = ({ navigation }) => {
   if (!permission) {
     return (
       <SafeAreaView style={styles.container}>
-        <ScannerHeader title="Capture Vehicle Photo" />
+        <ScannerHeader title="Vehicle Capture" />
         <View style={styles.content}>
-          <Text style={styles.message}>Loading camera...</Text>
+          <Text style={styles.message}>LOADING CAMERA...</Text>
         </View>
         <ScannerNav onEsc={() => navigation.goBack()} showEnter={false} />
       </SafeAreaView>
@@ -43,11 +42,11 @@ const CaptureScreen = ({ navigation }) => {
   if (!permission.granted) {
     return (
       <SafeAreaView style={styles.container}>
-        <ScannerHeader title="Capture Vehicle Photo" />
+        <ScannerHeader title="Vehicle Capture" />
         <View style={styles.content}>
-          <Text style={styles.message}>Camera permission required</Text>
+          <Text style={styles.message}>CAMERA PERMISSION REQUIRED</Text>
           <TouchableOpacity style={styles.permissionButton} onPress={requestPermission}>
-            <Text style={styles.permissionButtonText}>Grant Permission</Text>
+            <Text style={styles.permissionButtonText}>GRANT ACCESS</Text>
           </TouchableOpacity>
         </View>
         <ScannerNav onEsc={() => navigation.goBack()} showEnter={false} />
@@ -57,7 +56,7 @@ const CaptureScreen = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ScannerHeader title="Capture Vehicle Photo" />
+      <ScannerHeader title="Vehicle Capture" />
       <View style={styles.content}>
         <View style={styles.cameraContainer}>
           <CameraView
@@ -66,12 +65,15 @@ const CaptureScreen = ({ navigation }) => {
             facing="back"
           />
         </View>
-        <Text style={styles.instruction}>Position vehicle in frame</Text>
+        <View style={styles.instructionBox}>
+          <Text style={styles.instruction}>POSITION VEHICLE IN FRAME</Text>
+          <Text style={styles.subInstruction}>PRESS ENTER TO CAPTURE</Text>
+        </View>
       </View>
       <ScannerNav
         onEsc={() => navigation.goBack()}
         onEnter={handleCapture}
-        enterLabel={isCapturing ? 'CAPTURING...' : 'CAPTURE'}
+        enterLabel={isCapturing ? 'WAIT...' : 'CAPTURE'}
       />
     </SafeAreaView>
   );
@@ -80,45 +82,63 @@ const CaptureScreen = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: '#c9d7df',
   },
   content: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
+    padding: 0,
   },
   cameraContainer: {
-    width: '100%',
-    aspectRatio: 4 / 3,
-    overflow: 'hidden',
-    borderRadius: 3,
+    flex: 1,
+    margin: 10,
     borderWidth: 2,
-    borderColor: '#0066cc',
+    borderColor: '#003a70',
+    backgroundColor: '#000000',
   },
   camera: {
     flex: 1,
   },
+  instructionBox: {
+    backgroundColor: '#003a70',
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+    marginHorizontal: 10,
+    marginBottom: 10,
+  },
   instruction: {
     color: '#ffffff',
-    fontSize: 16,
-    marginTop: 20,
-  },
-  message: {
-    color: '#ffffff',
-    fontSize: 16,
+    fontSize: 14,
+    fontWeight: 'bold',
+    fontFamily: 'monospace',
     textAlign: 'center',
   },
+  subInstruction: {
+    color: '#ffc000',
+    fontSize: 12,
+    fontFamily: 'monospace',
+    textAlign: 'center',
+    marginTop: 2,
+  },
+  message: {
+    color: '#000000',
+    fontSize: 14,
+    fontWeight: 'bold',
+    fontFamily: 'monospace',
+    textAlign: 'center',
+    marginTop: 50,
+  },
   permissionButton: {
-    backgroundColor: '#0066cc',
-    padding: 15,
-    borderRadius: 3,
+    backgroundColor: '#ffc000',
+    paddingVertical: 12,
+    paddingHorizontal: 20,
     marginTop: 20,
+    alignSelf: 'center',
   },
   permissionButtonText: {
-    color: '#ffffff',
-    fontSize: 16,
+    color: '#000000',
+    fontSize: 14,
     fontWeight: 'bold',
+    fontFamily: 'monospace',
   },
 });
 

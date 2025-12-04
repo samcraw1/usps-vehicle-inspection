@@ -7,55 +7,74 @@ const IssueCard = ({ issue, location, severity }) => {
       case 'HIGH':
         return '#cc0000';
       case 'MEDIUM':
-        return '#ffaa00';
+        return '#ffc000';
       case 'LOW':
         return '#00aa00';
       default:
-        return '#ffaa00';
+        return '#ffc000';
     }
   };
 
-  const getSeverityIcon = () => {
+  const getSeverityCode = () => {
     switch (severity) {
       case 'HIGH':
-        return '\u2717'; // x mark
+        return '[!]';
       case 'MEDIUM':
-        return '\u26A0'; // warning
+        return '[*]';
       case 'LOW':
-        return '\u2139'; // info
+        return '[-]';
       default:
-        return '\u26A0';
+        return '[*]';
     }
   };
 
   return (
     <View style={[styles.card, { borderLeftColor: getBorderColor() }]}>
-      <Text style={styles.issue}>
-        {getSeverityIcon()} {issue}
-      </Text>
-      <Text style={styles.location}>{location}</Text>
+      <View style={styles.row}>
+        <Text style={styles.severity}>{getSeverityCode()}</Text>
+        <Text style={styles.issue}>{issue.toUpperCase()}</Text>
+      </View>
+      <Text style={styles.location}>LOC: {location.toUpperCase()}</Text>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#2a2a2a',
-    padding: 12,
-    marginHorizontal: 20,
-    marginVertical: 5,
-    borderRadius: 3,
-    borderLeftWidth: 4,
+    backgroundColor: '#c9d7df',
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+    marginHorizontal: 0,
+    marginVertical: 0,
+    borderRadius: 0,
+    borderLeftWidth: 6,
+    borderBottomWidth: 1,
+    borderBottomColor: '#a0b0b8',
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  severity: {
+    color: '#000000',
+    fontSize: 12,
+    fontWeight: 'bold',
+    fontFamily: 'monospace',
+    marginRight: 8,
   },
   issue: {
-    color: '#ffffff',
-    fontSize: 14,
+    color: '#000000',
+    fontSize: 12,
     fontWeight: 'bold',
+    fontFamily: 'monospace',
+    flex: 1,
   },
   location: {
-    color: '#aaaaaa',
-    fontSize: 12,
-    marginTop: 4,
+    color: '#6e7a82',
+    fontSize: 11,
+    fontFamily: 'monospace',
+    marginTop: 2,
+    marginLeft: 28,
   },
 });
 

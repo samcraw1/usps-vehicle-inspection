@@ -18,13 +18,13 @@ const StatusBadge = ({ status }) => {
   const getStatusIcon = () => {
     switch (status) {
       case 'PASS':
-        return '\u2713'; // checkmark
+        return '[OK]';
       case 'ATTENTION':
-        return '\u26A0'; // warning
+        return '[!!]';
       case 'UNSAFE':
-        return '\u2717'; // x mark
+        return '[XX]';
       default:
-        return '\u2713';
+        return '[OK]';
     }
   };
 
@@ -39,22 +39,27 @@ const StatusBadge = ({ status }) => {
 
 const styles = StyleSheet.create({
   badge: {
-    padding: 15,
-    marginHorizontal: 20,
-    marginVertical: 10,
-    borderRadius: 3,
+    paddingVertical: 12,
+    paddingHorizontal: 15,
+    marginHorizontal: 0,
+    marginVertical: 0,
+    borderRadius: 0,
     alignItems: 'center',
+    borderBottomWidth: 2,
+    borderBottomColor: '#000000',
   },
   text: {
-    color: '#ffffff',
-    fontSize: 20,
+    color: '#000000',
+    fontSize: 16,
     fontWeight: 'bold',
+    fontFamily: 'monospace',
+    letterSpacing: 1,
   },
   pass: {
     backgroundColor: '#00aa00',
   },
   attention: {
-    backgroundColor: '#ffaa00',
+    backgroundColor: '#ffc000',
   },
   unsafe: {
     backgroundColor: '#cc0000',
