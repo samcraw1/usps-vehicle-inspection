@@ -17,10 +17,10 @@ const CaptureScreen = ({ navigation }) => {
           base64: true,
           quality: 0.7,
         });
-        navigation.navigate('Analyzing', { imageBase64: photo.base64 });
+        navigation.navigate('Analyzing', { imageUri: photo.uri });
       } catch (error) {
         console.error('Error capturing photo:', error);
-        navigation.navigate('Analyzing', { imageBase64: null });
+        navigation.navigate('Analyzing', { imageUri: null });
       } finally {
         setIsCapturing(false);
       }

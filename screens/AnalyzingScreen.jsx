@@ -5,7 +5,7 @@ import ScannerNav from '../components/ScannerNav';
 import { analyzeVehicle } from '../services/openai';
 
 const AnalyzingScreen = ({ route, navigation }) => {
-  const { imageBase64 } = route.params || {};
+  const { imageUri } = route.params || {};
   const [dots, setDots] = useState('');
 
   useEffect(() => {
@@ -18,7 +18,7 @@ const AnalyzingScreen = ({ route, navigation }) => {
   useEffect(() => {
     const analyze = async () => {
       try {
-        const result = await analyzeVehicle(imageBase64);
+        const result = await analyzeVehicle(imageUri);
         navigation.replace('Results', { result });
       } catch (error) {
         console.error('Analysis error:', error);
@@ -35,7 +35,7 @@ const AnalyzingScreen = ({ route, navigation }) => {
     };
 
     analyze();
-  }, [imageBase64, navigation]);
+  }, [imageUri, navigation]);
 
   return (
     <SafeAreaView style={styles.container}>

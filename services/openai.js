@@ -1,7 +1,11 @@
 // ============================================
-// REPLACE THIS WITH YOUR OPENAI API KEY
+// USPS Vehicle Inspection — backend client
+// This app no longer calls OpenAI directly. It uploads the photo to the
+// Spring Boot backend (scanner.samcrawford.dev), which calls OpenAI Vision
+// SERVER-SIDE and returns { status, issues, summary }. The API key lives on
+// the server — never in this app. One backend, two clients (web + mobile).
 // ============================================
-const OPENAI_API_KEY = 'YOUR_OPENAI_API_KEY';
+const INSPECT_URL = 'https://scanner.samcrawford.dev/api/inspect';
 
 const FALLBACK_RESPONSE = {
   status: 'ATTENTION',
@@ -12,96 +16,44 @@ const FALLBACK_RESPONSE = {
   summary: 'Recommend supervisor review before route.',
 };
 
-export const analyzeVehicle = async (base64Image) => {
-  // If no image or placeholder API key, return fallback
-  if (!base64Image || OPENAI_API_KEY === 'YOUR_OPENAI_API_KEY') {
-    console.log('Using fallback response (no image or API key)');
+export const analyzeVehicle = async (imageUri) => {
+  // No photo? Show the fallback so the UI still flows.
+  if (!imageUri) {
+    console.log('No image URI — using fallback response');
     return FALLBACK_RESPONSE;
   }
 
   try {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 second timeout
+    const timeoutId = setTimeout(() => controller.abort(), 30000); // 30s timeout
 
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    // Multipart upload. Field name "image" matches the backend's @RequestParam("image").
+    const formData = new FormData();
+    formData.append('image', {
+      uri: imageUri,
+      name: 'inspection.jpg',
+      type: 'image/jpeg',
+    });
+
+    const response = await fetch(INSPECT_URL, {
       method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${OPENAI_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'gpt-4o',
-        messages: [
-          {
-            role: 'user',
-            content: [
-              {
-                type: 'text',
-                text: `You are a USPS vehicle inspection AI for LLV mail trucks. Analyze this vehicle image for:
-- Body damage (dents, scratches, rust, paint damage)
-- Tire condition (wear, pressure, damage, alignment)
-- Fluid leaks on ground
-- Lights and mirrors condition
-- Any safety hazards
-
-Respond ONLY in this JSON format:
-{
-  "status": "PASS" | "ATTENTION" | "UNSAFE",
-  "issues": [
-    {
-      "issue": "short description",
-      "location": "where on vehicle",
-      "severity": "LOW" | "MEDIUM" | "HIGH"
-    }
-  ],
-  "summary": "one sentence"
-}
-
-If no issues found, return empty issues array with PASS status.`
-              },
-              {
-                type: 'image_url',
-                image_url: {
-                  url: `data:image/jpeg;base64,${base64Image}`
-                }
-              }
-            ]
-          }
-        ],
-        max_tokens: 500
-      }),
+      body: formData,
+      // NOTE: do NOT set Content-Type — fetch adds the multipart boundary itself.
       signal: controller.signal,
     });
 
     clearTimeout(timeoutId);
 
     if (!response.ok) {
-      console.error('API response not ok:', response.status);
+      console.error('Backend response not ok:', response.status);
       return FALLBACK_RESPONSE;
     }
 
-    const data = await response.json();
+    const result = await response.json();
 
-    if (!data.choices || !data.choices[0] || !data.choices[0].message) {
-      console.error('Invalid API response structure');
-      return FALLBACK_RESPONSE;
-    }
-
-    const content = data.choices[0].message.content;
-
-    // Parse JSON from response (handle markdown code blocks)
-    let jsonStr = content;
-    if (content.includes('```json')) {
-      jsonStr = content.split('```json')[1].split('```')[0];
-    } else if (content.includes('```')) {
-      jsonStr = content.split('```')[1].split('```')[0];
-    }
-
-    const result = JSON.parse(jsonStr.trim());
-
-    // Validate result structure
+    // Backend returns { status, issues, summary } — exactly the shape this app expects.
     if (!result.status || !Array.isArray(result.issues)) {
-      console.error('Invalid result structure');
+      console.error('Unexpected response shape from backend');
       return FALLBACK_RESPONSE;
     }
 
